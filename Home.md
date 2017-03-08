@@ -219,7 +219,7 @@
 
 ## Приложения
 
-Каждое приложение оформляется с помощью окружения `gostappendix`. здесь используется пакет [listings](https://www.ctan.org/pkg/listings).
+Каждое приложение оформляется с помощью окружения `gostappendix`. Здесь используется пакет [listings](https://www.ctan.org/pkg/listings).
 
 Пример:
 ```TeX
