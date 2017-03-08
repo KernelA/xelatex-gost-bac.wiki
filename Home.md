@@ -217,4 +217,27 @@
 
 [Здесь](https://texblog.org/2012/04/16/counting-the-total-number-of/) можно посмотреть как организовать автоматический подсчёт.
 
+## Приложения
+
+Каждое приложение оформляется с помощью окружения `gostappendix`. здесь используется пакет [listings](https://www.ctan.org/pkg/listings).
+
+Пример:
+```TeX
+\begin{gostappendix}{Программный код}
+ \lstset{language=[11]c++,basicstyle=\ttfamily, showstringspaces=false}
+ \begin{lstlisting}
+    #include<iostream>
+
+    using namespace std;
+
+    int main()
+    {
+      auto b = 1;
+      auto a = 2;
+      cout << "2 + 1 = " << a + b << endl;
+      return 0;
+    }
+ \end{lstlisting}
+\end{gostappendix}
+```
 
