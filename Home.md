@@ -112,7 +112,13 @@
 
 ## Содержание 
 
-Содержание рассчитано на три уровня. Используется пакет [tocloft](http://www.ctan.org/pkg/tocloft). Для появления оглавления необходимо написать команду `\gosttableofcontents`.
+Содержание рассчитано на три уровня. Используется пакет [tocloft](http://www.ctan.org/pkg/tocloft). Для появления оглавления необходимо написать команду `\gosttableofcontents`. Для изменения заголовка содержания необходимо переопределить команду `\toctitle`.
+
+Например:
+```TeX
+% По умолчанию команда печатает "СОДЕРЖАНИЕ".
+\renewcommand{\toctitle}{Содержание} 
+```
 
 ## Обозначения и сокращения
 
@@ -203,6 +209,8 @@
 
 Каждое приложение оформляется с помощью окружения `gostappendix`. Обязательный аргумент отвечает за название приложения. Для оформления программного кода используется пакет [listings](https://www.ctan.org/pkg/listings). Если необходимо изменить стиль слова "Приложение", то это достигается путём переопределения команды `\appendixtitle`. 
 
+Перед началом первого приложения можно написать команду `\appendixes`. Она печатает слово ПРИЛОЖЕНИЯ на отдельной странице по центру и добавляется в оглавление.
+
 Например:
 ```TeX
 \renewcommand{\appendixtitle}{ПРИЛОЖЕНИЕ }
@@ -211,6 +219,7 @@
 
 Пример использования:
 ```TeX
+\appendixes
 \begin{gostappendix}{Программный код}
  \lstset{language=[11]c++,basicstyle=\ttfamily, showstringspaces=false}
  \begin{lstlisting}
@@ -223,6 +232,20 @@
       auto b = 1;
       auto a = 2;
       cout << "2 + 1 = " << a + b << endl;
+      return 0;
+    }
+ \end{lstlisting}
+\end{gostappendix}
+
+\begin{gostappendix}{Ещё программный код}
+ \lstset{language=[11]c++,basicstyle=\ttfamily, showstringspaces=false}
+ \begin{lstlisting}
+    #include<iostream>
+
+    using namespace std;
+
+    int main()
+    {
       return 0;
     }
  \end{lstlisting}
